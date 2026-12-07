@@ -34,7 +34,7 @@ Invoking `$update-results` authorizes reviewed live-season writes through the au
 
 ```
 - [ ] Run the official Win Streak fixture drift check; sync safe kickoff drift or stop on protected/ambiguous drift
-- [ ] Fetch FotMob table + goals, assists, team clean sheets, player ratings
+- [ ] Run `scripts/fotmob-matchday.ts`; fetch FotMob table + goals, assists, team clean sheets, player ratings
 - [ ] Read N (active brackets) and distinct seeded subjects per dataset
 - [ ] Start local Next against .env.local; sign in without logging the password
 - [ ] Paste and save the 20-club table
@@ -90,20 +90,24 @@ The targeted seed is the production guard: it updates only unresolved, unpicked 
 
 League id `47`. Do not hardcode the season stats id.
 
+Since 2026-12-01 FotMob's JSON API (`https://www.fotmob.com/api/data/...`, including `leagues?id=47`, `matches?date=`, `fixtures`, and `matchDetails`) answers HTTP 401. Do not call it or try to forge its signed header. Use the owner-run reader, which parses the public league 47 page and match pages (`__NEXT_DATA__`) and runs only on the owner box, never in the Next.js app:
+
 ```
-https://www.fotmob.com/api/data/leagues?id=47
+npx tsx scripts/fotmob-matchday.ts --matchweek=<N>[,<N>...] > /tmp/fotmob-mw.json
+npx tsx scripts/fotmob-matchday.ts --date=YYYY-MM-DD   # America/Chicago day; default today
 ```
 
-Use `details.selectedSeason`, `table[0].data.table.all` (position, shortName, played, pts), and `stats.seasonStatLinks` for the matching season. Then fetch:
+Equivalent: `npm run --silent results:fotmob -- <args>`. It needs no environment variables. Exit `0` = JSON printed and every completed fixture reconciled; exit `2` = JSON printed but `problems` is nonempty, so stop; exit `1` = fetch or page-format failure, so stop. The JSON contains:
 
-- `https://data.fotmob.com/{RelativePath-dir}/goals.json`
-- `.../goal_assist.json`
-- `.../clean_sheet_team.json`
-- `.../rating.json`
+- `source` (league, `season` = `2026/2027`, `fetchedAt`), `selection`, `problems`
+- `gate.matchweeks[]` with `fixtures`, `finished`, `allFinished`, and `unresolved`
+- `fixtures[]`: `id`, `matchweek`, `home`/`away` (`slug`, canonical `name`, `fotmobId`), `kickoffUtc`, `status` (`unstarted`, `live`, `FT`, `postponed`, `abandoned`, `cancelled`, `awarded`), `score`, `winStreak` (snapshot `fixtureId`, `matchweek`, kickoff comparison), and for `FT` fixtures `events.goals[]` (minute, credited `team`, `player`, `ownGoal`, `penalty`, `assist`, `scoreAfter`), `events.redCards[]`, and `eventsCheck`
+- `standings[]`: `position`, `slug`, canonical `displayName`, `played`, `points`
+- `seasonStats.urls`: the `data.fotmob.com` `goals`, `goal_assist`, `clean_sheet_team`, and `rating` JSON files for the selected season (these static files still return 200)
 
-Relative paths look like `stats/47/season/<id>/topstats.json`; swap the filename.
+Use only `FT` fixtures whose `eventsCheck.ok` is true. `postponed`, `abandoned`, `cancelled`, or `awarded` is never an automatic result or `Void`; stop for owner review.
 
-Paste standings with **canonical display names** from `src/data/teams.ts` (not FotMob shorts). `Nottm Forest` does not match `Nott'm Forest`.
+Paste standings with **canonical display names** from `src/data/teams.ts` (the reader's `standings[].displayName`, not FotMob shorts). `Nottm Forest` does not match `Nott'm Forest`.
 
 ```
 Pos Club P Pts
@@ -139,7 +143,7 @@ Source = `FotMob`. Source reference = `https://www.fotmob.com/leagues/47/stats/p
 
 ## Update completed Win Streak results
 
-Use reviewed completed-match facts from the offline source set. The FotMob league response at `https://www.fotmob.com/api/data/leagues?id=47` provides match context; the official Premier League pages in the fixture-check section remain the schedule authority.
+Use reviewed completed-match facts from the offline source set. The reader output from `scripts/fotmob-matchday.ts --matchweek=<N>` provides match context: enter a matchweek only when its `gate.matchweeks[].allFinished` is true, `problems` is empty, and every fixture's `winStreak.matchweekMatchesSnapshot` is true. The official Premier League pages in the fixture-check section remain the schedule authority.
 
 For each completed contest matchweek:
 

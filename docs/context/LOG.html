@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generated-by" content="scripts/generate-docs-html.mjs" />
     <meta name="canonical-source" content="LOG.md" />
-    <meta name="canonical-source-sha256" content="8354a7cf05c35b748444b5292b230058e2dec19da166c0fcacf737c24a657591" />
+    <meta name="canonical-source-sha256" content="747aae51138aac536808e59ef622061a21397167b26f08e1ce28ec19fd19b17b" />
     <title>Session log</title>
     <style>
       :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -40,6 +40,11 @@
   <body>
     <main>
       <h1 id="session-log">Session log</h1>
+<h2 id="2026-12-07">2026-12-07</h2>
+<ul>
+<li>FotMob&#39;s JSON API (<code>/api/data/matches</code>, <code>/api/data/fixtures</code>, <code>/api/data/leagues</code>, <code>/api/data/matchDetails</code>) has returned HTTP 401 since 2026-12-01, which stopped the scheduled results gate. Added the owner-run <code>scripts/fotmob-matchday.ts</code> reader (<code>npm run --silent results:fotmob</code>). It parses the public league 47 fixtures page and match pages, prints fixtures, status, scores, goal/assist/red-card events, standings, and season stat-file URLs as JSON, reconciles events against each final score, and links each pairing to the Win Streak snapshot. It needs no credentials and is never imported by the deployed app.</li>
+<li>Updated the <code>update-results</code> skill to use the reader instead of the 401 API and to stop on postponed, abandoned, cancelled, awarded, or unreconciled fixtures.</li>
+</ul>
 <h2 id="2026-08-31">2026-08-31</h2>
 <ul>
 <li>Verified the official Win Streak source with no drift: 370 fixtures across 37 matchweeks and the retained August 28 source date. No fixture rewrite, release, or targeted production seed ran.</li>
@@ -388,7 +393,7 @@
 <li>Next handoff: use <code>main</code> as the base for future pull requests. No GitHub access blocker remains for the current repository workflow.</li>
 </ul>
 
-      <p class="source">Generated deterministically from <a href="LOG.md">docs/context/LOG.md</a>. Canonical SHA-256: <code>8354a7cf05c35b748444b5292b230058e2dec19da166c0fcacf737c24a657591</code>.</p>
+      <p class="source">Generated deterministically from <a href="LOG.md">docs/context/LOG.md</a>. Canonical SHA-256: <code>747aae51138aac536808e59ef622061a21397167b26f08e1ce28ec19fd19b17b</code>.</p>
     </main>
   </body>
 </html>

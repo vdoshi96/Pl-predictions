@@ -1,5 +1,10 @@
 # Session log
 
+## 2026-12-07
+
+- FotMob's JSON API (`/api/data/matches`, `/api/data/fixtures`, `/api/data/leagues`, `/api/data/matchDetails`) has returned HTTP 401 since 2026-12-01, which stopped the scheduled results gate. Added the owner-run `scripts/fotmob-matchday.ts` reader (`npm run --silent results:fotmob`). It parses the public league 47 fixtures page and match pages, prints fixtures, status, scores, goal/assist/red-card events, standings, and season stat-file URLs as JSON, reconciles events against each final score, and links each pairing to the Win Streak snapshot. It needs no credentials and is never imported by the deployed app.
+- Updated the `update-results` skill to use the reader instead of the 401 API and to stop on postponed, abandoned, cancelled, awarded, or unreconciled fixtures.
+
 ## 2026-08-31
 
 - Verified the official Win Streak source with no drift: 370 fixtures across 37 matchweeks and the retained August 28 source date. No fixture rewrite, release, or targeted production seed ran.

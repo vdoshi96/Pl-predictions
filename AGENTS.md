@@ -33,6 +33,7 @@ The approved September 2026 redesign uses calm surfaces, compact headers, and ex
 - `src/features/predictions/categories.ts` and `src/features/scoring/categories.ts` — canonical spotlight taxonomy, accuracy curve, and team expectation formulas.
 - `src/features/win-streak/`, `src/app/win-streak/`, and `src/app/admin/win-streak/` — receipt profiles, picks, derived scoring, public leaderboard, and reviewed results desk.
 - `src/data/win-streak-fixtures.json` and `scripts/refresh-win-streak-fixtures.ts` — official Matchweek 2–38 snapshot and offline drift checker.
+- `scripts/fotmob-matchday.ts` — owner-run offline FotMob reader (public league and match pages) for the results routine; never imported by the app.
 - `scripts/` — seed, standings import, test-database safety wrapper, and documentation generator.
 - `tests/` — unit/component, isolated Neon integration, and Playwright browser suites.
 - `docs/` — canonical architecture, research, QA, decisions, status, and generated HTML peers.
@@ -60,6 +61,7 @@ npm run db:seed:win-streak
 npm run db:test:seed:win-streak
 npm run win-streak:fixtures:check
 npm run win-streak:fixtures:apply
+npm run --silent results:fotmob -- --date=YYYY-MM-DD
 npm run docs:generate
 npm run docs:check
 ```

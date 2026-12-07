@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generated-by" content="scripts/generate-docs-html.mjs" />
     <meta name="canonical-source" content="AGENTS.md" />
-    <meta name="canonical-source-sha256" content="5e313e28ff0c524ead51ee6bff6cea8a8fdb07a4de1127d217e0a04e6ea5a4a0" />
+    <meta name="canonical-source-sha256" content="d56f48b5e2b09c93be97ff0587c706cd1294f66612854353a156d57f15597e30" />
     <title>This is NOT the Next.js you know</title>
     <style>
       :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -59,6 +59,7 @@
 <li><code>src/features/predictions/categories.ts</code> and <code>src/features/scoring/categories.ts</code> — canonical spotlight taxonomy, accuracy curve, and team expectation formulas.</li>
 <li><code>src/features/win-streak/</code>, <code>src/app/win-streak/</code>, and <code>src/app/admin/win-streak/</code> — receipt profiles, picks, derived scoring, public leaderboard, and reviewed results desk.</li>
 <li><code>src/data/win-streak-fixtures.json</code> and <code>scripts/refresh-win-streak-fixtures.ts</code> — official Matchweek 2–38 snapshot and offline drift checker.</li>
+<li><code>scripts/fotmob-matchday.ts</code> — owner-run offline FotMob reader (public league and match pages) for the results routine; never imported by the app.</li>
 <li><code>scripts/</code> — seed, standings import, test-database safety wrapper, and documentation generator.</li>
 <li><code>tests/</code> — unit/component, isolated Neon integration, and Playwright browser suites.</li>
 <li><code>docs/</code> — canonical architecture, research, QA, decisions, status, and generated HTML peers.</li>
@@ -84,6 +85,7 @@ npm run db:seed:win-streak
 npm run db:test:seed:win-streak
 npm run win-streak:fixtures:check
 npm run win-streak:fixtures:apply
+npm run --silent results:fotmob -- --date=YYYY-MM-DD
 npm run docs:generate
 npm run docs:check
 </code></pre>
@@ -116,7 +118,7 @@ npm run docs:check
 <p>A change is complete only when relevant unit/component tests, isolated Neon integration tests, TypeScript, ESLint, formatting, documentation parity, production build, and desktop/mobile browser checks pass. Mobile QA must cover the three-stage flow, draft reload, intentional A–Z and reorder, the table leaderboard, the separate spotlight-accuracy page, Win Streak anonymous access and public picks, 320–430px reflow, 56px touch handles, mouse/touch/keyboard operation, searchable keyboard-accessible category selectors, the Other-player text path, both manual result desks, fixed-deadline time-zone display, safe-area actions, long-name wrapping, and no horizontal overflow. Win Streak QA must also cover fixture coverage and drift, display-name resumption after cookie loss, immutable picks, every outcome transition, club unlocking, shared ranking, reload persistence, result atomicity, and no runtime football requests. Preserve exact cleanup evidence for any QA data.</p>
 <p>Keep canonical Markdown and generated HTML peers synchronized. Before finishing an iteration, correct stale status/QA documentation, push the feature branch, merge it to GitHub <code>main</code>, update local <code>main</code> to the same commit, and remove completed worktrees.</p>
 
-      <p class="source">Generated deterministically from <a href="AGENTS.md">AGENTS.md</a>. Canonical SHA-256: <code>5e313e28ff0c524ead51ee6bff6cea8a8fdb07a4de1127d217e0a04e6ea5a4a0</code>.</p>
+      <p class="source">Generated deterministically from <a href="AGENTS.md">AGENTS.md</a>. Canonical SHA-256: <code>d56f48b5e2b09c93be97ff0587c706cd1294f66612854353a156d57f15597e30</code>.</p>
     </main>
   </body>
 </html>

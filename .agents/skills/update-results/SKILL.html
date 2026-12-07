@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generated-by" content="scripts/generate-docs-html.mjs" />
     <meta name="canonical-source" content="SKILL.md" />
-    <meta name="canonical-source-sha256" content="3ee29af74c4c9834e866e7f86ffe4fc5859e1c7222d514cfbf98affce07fae7a" />
+    <meta name="canonical-source-sha256" content="25640f74687cc8b6e82a543e1097dc33e6e023a9185f69c511e833a33137976f" />
     <title>Update results</title>
     <style>
       :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -67,7 +67,7 @@ description: &gt;-
 <p>Invoking <code>$update-results</code> authorizes reviewed live-season writes through the authenticated standings, spotlight-results, and Win Streak admin workflows. It also authorizes the bounded fixture-drift path below: when the complete official schedule produces only safe future kickoff changes, refresh the canonical snapshot, run the focused checks, publish the fixture-data-only change, run the targeted Win Streak seed, and verify the exact production deployment. It does not authorize schema changes, pairing changes, changes to protected rounds, or unrelated release work. Confirm the connected database is the intended season database by checking the prediction count and season slug before mutating.</p>
 <h2 id="checklist">Checklist</h2>
 <pre><code>- [ ] Run the official Win Streak fixture drift check; sync safe kickoff drift or stop on protected/ambiguous drift
-- [ ] Fetch FotMob table + goals, assists, team clean sheets, player ratings
+- [ ] Run `scripts/fotmob-matchday.ts`; fetch FotMob table + goals, assists, team clean sheets, player ratings
 - [ ] Read N (active brackets) and distinct seeded subjects per dataset
 - [ ] Start local Next against .env.local; sign in without logging the password
 - [ ] Paste and save the 20-club table
@@ -103,17 +103,20 @@ npm run lint
 <p>The targeted seed is the production guard: it updates only unresolved, unpicked rounds before both deadlines, preserves all fixture identities, and fails closed otherwise. Verify 37 rounds, 370 fixtures, the affected round hashes and kickoff times, the merged SHA, the Ready deployment, and <code>/win-streak</code>. Resume result entry only after this bounded fixture sync is consistent. Do not run a migration or a general database seed.</p>
 <h2 id="fetch-fotmob">Fetch FotMob</h2>
 <p>League id <code>47</code>. Do not hardcode the season stats id.</p>
-<pre><code>https://www.fotmob.com/api/data/leagues?id=47
+<p>Since 2026-12-01 FotMob&#39;s JSON API (<code>https://www.fotmob.com/api/data/...</code>, including <code>leagues?id=47</code>, <code>matches?date=</code>, <code>fixtures</code>, and <code>matchDetails</code>) answers HTTP 401. Do not call it or try to forge its signed header. Use the owner-run reader, which parses the public league 47 page and match pages (<code>__NEXT_DATA__</code>) and runs only on the owner box, never in the Next.js app:</p>
+<pre><code>npx tsx scripts/fotmob-matchday.ts --matchweek=&lt;N&gt;[,&lt;N&gt;...] &gt; /tmp/fotmob-mw.json
+npx tsx scripts/fotmob-matchday.ts --date=YYYY-MM-DD   # America/Chicago day; default today
 </code></pre>
-<p>Use <code>details.selectedSeason</code>, <code>table[0].data.table.all</code> (position, shortName, played, pts), and <code>stats.seasonStatLinks</code> for the matching season. Then fetch:</p>
+<p>Equivalent: <code>npm run --silent results:fotmob -- &lt;args&gt;</code>. It needs no environment variables. Exit <code>0</code> = JSON printed and every completed fixture reconciled; exit <code>2</code> = JSON printed but <code>problems</code> is nonempty, so stop; exit <code>1</code> = fetch or page-format failure, so stop. The JSON contains:</p>
 <ul>
-<li><code>https://data.fotmob.com/{RelativePath-dir}/goals.json</code></li>
-<li><code>.../goal_assist.json</code></li>
-<li><code>.../clean_sheet_team.json</code></li>
-<li><code>.../rating.json</code></li>
+<li><code>source</code> (league, <code>season</code> = <code>2026/2027</code>, <code>fetchedAt</code>), <code>selection</code>, <code>problems</code></li>
+<li><code>gate.matchweeks[]</code> with <code>fixtures</code>, <code>finished</code>, <code>allFinished</code>, and <code>unresolved</code></li>
+<li><code>fixtures[]</code>: <code>id</code>, <code>matchweek</code>, <code>home</code>/<code>away</code> (<code>slug</code>, canonical <code>name</code>, <code>fotmobId</code>), <code>kickoffUtc</code>, <code>status</code> (<code>unstarted</code>, <code>live</code>, <code>FT</code>, <code>postponed</code>, <code>abandoned</code>, <code>cancelled</code>, <code>awarded</code>), <code>score</code>, <code>winStreak</code> (snapshot <code>fixtureId</code>, <code>matchweek</code>, kickoff comparison), and for <code>FT</code> fixtures <code>events.goals[]</code> (minute, credited <code>team</code>, <code>player</code>, <code>ownGoal</code>, <code>penalty</code>, <code>assist</code>, <code>scoreAfter</code>), <code>events.redCards[]</code>, and <code>eventsCheck</code></li>
+<li><code>standings[]</code>: <code>position</code>, <code>slug</code>, canonical <code>displayName</code>, <code>played</code>, <code>points</code></li>
+<li><code>seasonStats.urls</code>: the <code>data.fotmob.com</code> <code>goals</code>, <code>goal_assist</code>, <code>clean_sheet_team</code>, and <code>rating</code> JSON files for the selected season (these static files still return 200)</li>
 </ul>
-<p>Relative paths look like <code>stats/47/season/&lt;id&gt;/topstats.json</code>; swap the filename.</p>
-<p>Paste standings with <strong>canonical display names</strong> from <code>src/data/teams.ts</code> (not FotMob shorts). <code>Nottm Forest</code> does not match <code>Nott&#39;m Forest</code>.</p>
+<p>Use only <code>FT</code> fixtures whose <code>eventsCheck.ok</code> is true. <code>postponed</code>, <code>abandoned</code>, <code>cancelled</code>, or <code>awarded</code> is never an automatic result or <code>Void</code>; stop for owner review.</p>
+<p>Paste standings with <strong>canonical display names</strong> from <code>src/data/teams.ts</code> (the reader&#39;s <code>standings[].displayName</code>, not FotMob shorts). <code>Nottm Forest</code> does not match <code>Nott&#39;m Forest</code>.</p>
 <pre><code>Pos Club P Pts
 1 Arsenal 1 3
 …
@@ -154,7 +157,7 @@ npm run lint
 <li>After each publish, wait for that card&#39;s success text or query <code>spotlight_result_states.active_snapshot_id</code>. Do not use <code>getByText(&quot;Provisional result published.&quot;)</code> globally because messages from earlier datasets produce false positives. If the save succeeds but the active snapshot is null, open <strong>Review &amp; publish</strong> again.</li>
 </ol>
 <h2 id="update-completed-win-streak-results">Update completed Win Streak results</h2>
-<p>Use reviewed completed-match facts from the offline source set. The FotMob league response at <code>https://www.fotmob.com/api/data/leagues?id=47</code> provides match context; the official Premier League pages in the fixture-check section remain the schedule authority.</p>
+<p>Use reviewed completed-match facts from the offline source set. The reader output from <code>scripts/fotmob-matchday.ts --matchweek=&lt;N&gt;</code> provides match context: enter a matchweek only when its <code>gate.matchweeks[].allFinished</code> is true, <code>problems</code> is empty, and every fixture&#39;s <code>winStreak.matchweekMatchesSnapshot</code> is true. The official Premier League pages in the fixture-check section remain the schedule authority.</p>
 <p>For each completed contest matchweek:</p>
 <ol>
 <li>On <code>/admin/win-streak</code>, select the completed matchweek. Do not enter Matchweek 1 because the contest starts in Matchweek 2.</li>
@@ -187,7 +190,7 @@ npm run lint
 <p>User: <code>$update-results</code></p>
 <p>Agent: checks the official Win Streak snapshot. With no drift, it performs no fixture release. With safe future kickoff-only drift, it publishes the bounded snapshot change and targeted seed; protected or ambiguous drift stops for owner review. It then reads the completed FotMob matchweek, updates the table and spotlight data, enters all 10 completed Win Streak outcomes through <code>/admin/win-streak</code>, and verifies <code>/leaderboard</code>, <code>/spotlight</code>, and <code>/win-streak</code>.</p>
 
-      <p class="source">Generated deterministically from <a href="SKILL.md">SKILL.md</a>. Canonical SHA-256: <code>a5a6ec54ab6d52a056859baf02f1918b89e3185a9ee0afb9b503cdcc003ced75</code>.</p>
+      <p class="source">Generated deterministically from <a href="SKILL.md">SKILL.md</a>. Canonical SHA-256: <code>25640f74687cc8b6e82a543e1097dc33e6e023a9185f69c511e833a33137976f</code>.</p>
     </main>
   </body>
 </html>

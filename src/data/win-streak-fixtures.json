@@ -2319,14 +2319,24 @@
     {
       "fixtures": [
         {
-          "awayTeamSlug": "liverpool",
-          "homeTeamSlug": "arsenal",
-          "id": "2026-27-mw24-arsenal-liverpool",
-          "kickoffAt": "2027-02-06T15:00:00.000Z",
-          "localDate": "2027-02-06",
-          "localTime": "15:00",
+          "awayTeamSlug": "afc-bournemouth",
+          "homeTeamSlug": "leeds-united",
+          "id": "2026-27-mw24-leeds-united-afc-bournemouth",
+          "kickoffAt": "2027-02-05T20:00:00.000Z",
+          "localDate": "2027-02-05",
+          "localTime": "20:00",
           "matchweek": 24,
-          "timeBasis": "weekend-default"
+          "timeBasis": "explicit"
+        },
+        {
+          "awayTeamSlug": "tottenham-hotspur",
+          "homeTeamSlug": "ipswich-town",
+          "id": "2026-27-mw24-ipswich-town-tottenham-hotspur",
+          "kickoffAt": "2027-02-06T12:30:00.000Z",
+          "localDate": "2027-02-06",
+          "localTime": "12:30",
+          "matchweek": 24,
+          "timeBasis": "explicit"
         },
         {
           "awayTeamSlug": "hull-city",
@@ -2342,56 +2352,6 @@
           "awayTeamSlug": "coventry-city",
           "homeTeamSlug": "crystal-palace",
           "id": "2026-27-mw24-crystal-palace-coventry-city",
-          "kickoffAt": "2027-02-06T15:00:00.000Z",
-          "localDate": "2027-02-06",
-          "localTime": "15:00",
-          "matchweek": 24,
-          "timeBasis": "weekend-default"
-        },
-        {
-          "awayTeamSlug": "newcastle-united",
-          "homeTeamSlug": "everton",
-          "id": "2026-27-mw24-everton-newcastle-united",
-          "kickoffAt": "2027-02-06T15:00:00.000Z",
-          "localDate": "2027-02-06",
-          "localTime": "15:00",
-          "matchweek": 24,
-          "timeBasis": "weekend-default"
-        },
-        {
-          "awayTeamSlug": "manchester-city",
-          "homeTeamSlug": "fulham",
-          "id": "2026-27-mw24-fulham-manchester-city",
-          "kickoffAt": "2027-02-06T15:00:00.000Z",
-          "localDate": "2027-02-06",
-          "localTime": "15:00",
-          "matchweek": 24,
-          "timeBasis": "weekend-default"
-        },
-        {
-          "awayTeamSlug": "tottenham-hotspur",
-          "homeTeamSlug": "ipswich-town",
-          "id": "2026-27-mw24-ipswich-town-tottenham-hotspur",
-          "kickoffAt": "2027-02-06T15:00:00.000Z",
-          "localDate": "2027-02-06",
-          "localTime": "15:00",
-          "matchweek": 24,
-          "timeBasis": "weekend-default"
-        },
-        {
-          "awayTeamSlug": "afc-bournemouth",
-          "homeTeamSlug": "leeds-united",
-          "id": "2026-27-mw24-leeds-united-afc-bournemouth",
-          "kickoffAt": "2027-02-06T15:00:00.000Z",
-          "localDate": "2027-02-06",
-          "localTime": "15:00",
-          "matchweek": 24,
-          "timeBasis": "weekend-default"
-        },
-        {
-          "awayTeamSlug": "chelsea",
-          "homeTeamSlug": "manchester-united",
-          "id": "2026-27-mw24-manchester-united-chelsea",
           "kickoffAt": "2027-02-06T15:00:00.000Z",
           "localDate": "2027-02-06",
           "localTime": "15:00",
@@ -2417,6 +2377,46 @@
           "localTime": "15:00",
           "matchweek": 24,
           "timeBasis": "weekend-default"
+        },
+        {
+          "awayTeamSlug": "chelsea",
+          "homeTeamSlug": "manchester-united",
+          "id": "2026-27-mw24-manchester-united-chelsea",
+          "kickoffAt": "2027-02-06T17:30:00.000Z",
+          "localDate": "2027-02-06",
+          "localTime": "17:30",
+          "matchweek": 24,
+          "timeBasis": "explicit"
+        },
+        {
+          "awayTeamSlug": "newcastle-united",
+          "homeTeamSlug": "everton",
+          "id": "2026-27-mw24-everton-newcastle-united",
+          "kickoffAt": "2027-02-07T14:00:00.000Z",
+          "localDate": "2027-02-07",
+          "localTime": "14:00",
+          "matchweek": 24,
+          "timeBasis": "explicit"
+        },
+        {
+          "awayTeamSlug": "manchester-city",
+          "homeTeamSlug": "fulham",
+          "id": "2026-27-mw24-fulham-manchester-city",
+          "kickoffAt": "2027-02-07T14:00:00.000Z",
+          "localDate": "2027-02-07",
+          "localTime": "14:00",
+          "matchweek": 24,
+          "timeBasis": "explicit"
+        },
+        {
+          "awayTeamSlug": "liverpool",
+          "homeTeamSlug": "arsenal",
+          "id": "2026-27-mw24-arsenal-liverpool",
+          "kickoffAt": "2027-02-07T16:30:00.000Z",
+          "localDate": "2027-02-07",
+          "localTime": "16:30",
+          "matchweek": 24,
+          "timeBasis": "explicit"
         }
       ],
       "matchweek": 24
@@ -2427,19 +2427,9 @@
           "awayTeamSlug": "afc-bournemouth",
           "homeTeamSlug": "aston-villa",
           "id": "2026-27-mw25-aston-villa-afc-bournemouth",
-          "kickoffAt": "2027-02-10T20:00:00.000Z",
-          "localDate": "2027-02-10",
-          "localTime": "20:00",
-          "matchweek": 25,
-          "timeBasis": "explicit"
-        },
-        {
-          "awayTeamSlug": "liverpool",
-          "homeTeamSlug": "coventry-city",
-          "id": "2026-27-mw25-coventry-city-liverpool",
-          "kickoffAt": "2027-02-10T20:00:00.000Z",
-          "localDate": "2027-02-10",
-          "localTime": "20:00",
+          "kickoffAt": "2027-02-09T19:30:00.000Z",
+          "localDate": "2027-02-09",
+          "localTime": "19:30",
           "matchweek": 25,
           "timeBasis": "explicit"
         },
@@ -2447,29 +2437,9 @@
           "awayTeamSlug": "brentford",
           "homeTeamSlug": "crystal-palace",
           "id": "2026-27-mw25-crystal-palace-brentford",
-          "kickoffAt": "2027-02-10T20:00:00.000Z",
-          "localDate": "2027-02-10",
-          "localTime": "20:00",
-          "matchweek": 25,
-          "timeBasis": "explicit"
-        },
-        {
-          "awayTeamSlug": "leeds-united",
-          "homeTeamSlug": "everton",
-          "id": "2026-27-mw25-everton-leeds-united",
-          "kickoffAt": "2027-02-10T20:00:00.000Z",
-          "localDate": "2027-02-10",
-          "localTime": "20:00",
-          "matchweek": 25,
-          "timeBasis": "explicit"
-        },
-        {
-          "awayTeamSlug": "nottingham-forest",
-          "homeTeamSlug": "fulham",
-          "id": "2026-27-mw25-fulham-nottingham-forest",
-          "kickoffAt": "2027-02-10T20:00:00.000Z",
-          "localDate": "2027-02-10",
-          "localTime": "20:00",
+          "kickoffAt": "2027-02-09T19:30:00.000Z",
+          "localDate": "2027-02-09",
+          "localTime": "19:30",
           "matchweek": 25,
           "timeBasis": "explicit"
         },
@@ -2477,19 +2447,9 @@
           "awayTeamSlug": "sunderland",
           "homeTeamSlug": "hull-city",
           "id": "2026-27-mw25-hull-city-sunderland",
-          "kickoffAt": "2027-02-10T20:00:00.000Z",
-          "localDate": "2027-02-10",
-          "localTime": "20:00",
-          "matchweek": 25,
-          "timeBasis": "explicit"
-        },
-        {
-          "awayTeamSlug": "arsenal",
-          "homeTeamSlug": "ipswich-town",
-          "id": "2026-27-mw25-ipswich-town-arsenal",
-          "kickoffAt": "2027-02-10T20:00:00.000Z",
-          "localDate": "2027-02-10",
-          "localTime": "20:00",
+          "kickoffAt": "2027-02-09T19:30:00.000Z",
+          "localDate": "2027-02-09",
+          "localTime": "19:30",
           "matchweek": 25,
           "timeBasis": "explicit"
         },
@@ -2497,9 +2457,39 @@
           "awayTeamSlug": "brighton-and-hove-albion",
           "homeTeamSlug": "manchester-united",
           "id": "2026-27-mw25-manchester-united-brighton-and-hove-albion",
-          "kickoffAt": "2027-02-10T20:00:00.000Z",
+          "kickoffAt": "2027-02-09T20:15:00.000Z",
+          "localDate": "2027-02-09",
+          "localTime": "20:15",
+          "matchweek": 25,
+          "timeBasis": "explicit"
+        },
+        {
+          "awayTeamSlug": "liverpool",
+          "homeTeamSlug": "coventry-city",
+          "id": "2026-27-mw25-coventry-city-liverpool",
+          "kickoffAt": "2027-02-10T19:30:00.000Z",
           "localDate": "2027-02-10",
-          "localTime": "20:00",
+          "localTime": "19:30",
+          "matchweek": 25,
+          "timeBasis": "explicit"
+        },
+        {
+          "awayTeamSlug": "leeds-united",
+          "homeTeamSlug": "everton",
+          "id": "2026-27-mw25-everton-leeds-united",
+          "kickoffAt": "2027-02-10T19:30:00.000Z",
+          "localDate": "2027-02-10",
+          "localTime": "19:30",
+          "matchweek": 25,
+          "timeBasis": "explicit"
+        },
+        {
+          "awayTeamSlug": "nottingham-forest",
+          "homeTeamSlug": "fulham",
+          "id": "2026-27-mw25-fulham-nottingham-forest",
+          "kickoffAt": "2027-02-10T19:30:00.000Z",
+          "localDate": "2027-02-10",
+          "localTime": "19:30",
           "matchweek": 25,
           "timeBasis": "explicit"
         },
@@ -2507,9 +2497,9 @@
           "awayTeamSlug": "chelsea",
           "homeTeamSlug": "newcastle-united",
           "id": "2026-27-mw25-newcastle-united-chelsea",
-          "kickoffAt": "2027-02-10T20:00:00.000Z",
+          "kickoffAt": "2027-02-10T19:30:00.000Z",
           "localDate": "2027-02-10",
-          "localTime": "20:00",
+          "localTime": "19:30",
           "matchweek": 25,
           "timeBasis": "explicit"
         },
@@ -2517,8 +2507,18 @@
           "awayTeamSlug": "manchester-city",
           "homeTeamSlug": "tottenham-hotspur",
           "id": "2026-27-mw25-tottenham-hotspur-manchester-city",
-          "kickoffAt": "2027-02-10T20:00:00.000Z",
+          "kickoffAt": "2027-02-10T20:15:00.000Z",
           "localDate": "2027-02-10",
+          "localTime": "20:15",
+          "matchweek": 25,
+          "timeBasis": "explicit"
+        },
+        {
+          "awayTeamSlug": "arsenal",
+          "homeTeamSlug": "ipswich-town",
+          "id": "2026-27-mw25-ipswich-town-arsenal",
+          "kickoffAt": "2027-02-11T20:00:00.000Z",
+          "localDate": "2027-02-11",
           "localTime": "20:00",
           "matchweek": 25,
           "timeBasis": "explicit"
@@ -2528,6 +2528,16 @@
     },
     {
       "fixtures": [
+        {
+          "awayTeamSlug": "fulham",
+          "homeTeamSlug": "arsenal",
+          "id": "2026-27-mw26-arsenal-fulham",
+          "kickoffAt": "2027-02-20T12:30:00.000Z",
+          "localDate": "2027-02-20",
+          "localTime": "12:30",
+          "matchweek": 26,
+          "timeBasis": "explicit"
+        },
         {
           "awayTeamSlug": "crystal-palace",
           "homeTeamSlug": "afc-bournemouth",
@@ -2539,29 +2549,9 @@
           "timeBasis": "weekend-default"
         },
         {
-          "awayTeamSlug": "fulham",
-          "homeTeamSlug": "arsenal",
-          "id": "2026-27-mw26-arsenal-fulham",
-          "kickoffAt": "2027-02-20T15:00:00.000Z",
-          "localDate": "2027-02-20",
-          "localTime": "15:00",
-          "matchweek": 26,
-          "timeBasis": "weekend-default"
-        },
-        {
           "awayTeamSlug": "coventry-city",
           "homeTeamSlug": "brentford",
           "id": "2026-27-mw26-brentford-coventry-city",
-          "kickoffAt": "2027-02-20T15:00:00.000Z",
-          "localDate": "2027-02-20",
-          "localTime": "15:00",
-          "matchweek": 26,
-          "timeBasis": "weekend-default"
-        },
-        {
-          "awayTeamSlug": "tottenham-hotspur",
-          "homeTeamSlug": "brighton-and-hove-albion",
-          "id": "2026-27-mw26-brighton-and-hove-albion-tottenham-hotspur",
           "kickoffAt": "2027-02-20T15:00:00.000Z",
           "localDate": "2027-02-20",
           "localTime": "15:00",
@@ -2589,9 +2579,9 @@
           "timeBasis": "weekend-default"
         },
         {
-          "awayTeamSlug": "hull-city",
-          "homeTeamSlug": "liverpool",
-          "id": "2026-27-mw26-liverpool-hull-city",
+          "awayTeamSlug": "everton",
+          "homeTeamSlug": "sunderland",
+          "id": "2026-27-mw26-sunderland-everton",
           "kickoffAt": "2027-02-20T15:00:00.000Z",
           "localDate": "2027-02-20",
           "localTime": "15:00",
@@ -2602,31 +2592,41 @@
           "awayTeamSlug": "newcastle-united",
           "homeTeamSlug": "manchester-city",
           "id": "2026-27-mw26-manchester-city-newcastle-united",
-          "kickoffAt": "2027-02-20T15:00:00.000Z",
+          "kickoffAt": "2027-02-20T17:30:00.000Z",
           "localDate": "2027-02-20",
-          "localTime": "15:00",
+          "localTime": "17:30",
           "matchweek": 26,
-          "timeBasis": "weekend-default"
+          "timeBasis": "explicit"
+        },
+        {
+          "awayTeamSlug": "hull-city",
+          "homeTeamSlug": "liverpool",
+          "id": "2026-27-mw26-liverpool-hull-city",
+          "kickoffAt": "2027-02-21T14:00:00.000Z",
+          "localDate": "2027-02-21",
+          "localTime": "14:00",
+          "matchweek": 26,
+          "timeBasis": "explicit"
         },
         {
           "awayTeamSlug": "manchester-united",
           "homeTeamSlug": "nottingham-forest",
           "id": "2026-27-mw26-nottingham-forest-manchester-united",
-          "kickoffAt": "2027-02-20T15:00:00.000Z",
-          "localDate": "2027-02-20",
-          "localTime": "15:00",
+          "kickoffAt": "2027-02-21T16:30:00.000Z",
+          "localDate": "2027-02-21",
+          "localTime": "16:30",
           "matchweek": 26,
-          "timeBasis": "weekend-default"
+          "timeBasis": "explicit"
         },
         {
-          "awayTeamSlug": "everton",
-          "homeTeamSlug": "sunderland",
-          "id": "2026-27-mw26-sunderland-everton",
-          "kickoffAt": "2027-02-20T15:00:00.000Z",
-          "localDate": "2027-02-20",
-          "localTime": "15:00",
+          "awayTeamSlug": "tottenham-hotspur",
+          "homeTeamSlug": "brighton-and-hove-albion",
+          "id": "2026-27-mw26-brighton-and-hove-albion-tottenham-hotspur",
+          "kickoffAt": "2027-02-22T20:00:00.000Z",
+          "localDate": "2027-02-22",
+          "localTime": "20:00",
           "matchweek": 26,
-          "timeBasis": "weekend-default"
+          "timeBasis": "explicit"
         }
       ],
       "matchweek": 26
@@ -2634,14 +2634,24 @@
     {
       "fixtures": [
         {
-          "awayTeamSlug": "chelsea",
-          "homeTeamSlug": "aston-villa",
-          "id": "2026-27-mw27-aston-villa-chelsea",
-          "kickoffAt": "2027-02-27T15:00:00.000Z",
-          "localDate": "2027-02-27",
-          "localTime": "15:00",
+          "awayTeamSlug": "leeds-united",
+          "homeTeamSlug": "fulham",
+          "id": "2026-27-mw27-fulham-leeds-united",
+          "kickoffAt": "2027-02-26T20:00:00.000Z",
+          "localDate": "2027-02-26",
+          "localTime": "20:00",
           "matchweek": 27,
-          "timeBasis": "weekend-default"
+          "timeBasis": "explicit"
+        },
+        {
+          "awayTeamSlug": "manchester-city",
+          "homeTeamSlug": "hull-city",
+          "id": "2026-27-mw27-hull-city-manchester-city",
+          "kickoffAt": "2027-02-27T12:30:00.000Z",
+          "localDate": "2027-02-27",
+          "localTime": "12:30",
+          "matchweek": 27,
+          "timeBasis": "explicit"
         },
         {
           "awayTeamSlug": "afc-bournemouth",
@@ -2674,39 +2684,9 @@
           "timeBasis": "weekend-default"
         },
         {
-          "awayTeamSlug": "leeds-united",
-          "homeTeamSlug": "fulham",
-          "id": "2026-27-mw27-fulham-leeds-united",
-          "kickoffAt": "2027-02-27T15:00:00.000Z",
-          "localDate": "2027-02-27",
-          "localTime": "15:00",
-          "matchweek": 27,
-          "timeBasis": "weekend-default"
-        },
-        {
-          "awayTeamSlug": "manchester-city",
-          "homeTeamSlug": "hull-city",
-          "id": "2026-27-mw27-hull-city-manchester-city",
-          "kickoffAt": "2027-02-27T15:00:00.000Z",
-          "localDate": "2027-02-27",
-          "localTime": "15:00",
-          "matchweek": 27,
-          "timeBasis": "weekend-default"
-        },
-        {
           "awayTeamSlug": "brighton-and-hove-albion",
           "homeTeamSlug": "ipswich-town",
           "id": "2026-27-mw27-ipswich-town-brighton-and-hove-albion",
-          "kickoffAt": "2027-02-27T15:00:00.000Z",
-          "localDate": "2027-02-27",
-          "localTime": "15:00",
-          "matchweek": 27,
-          "timeBasis": "weekend-default"
-        },
-        {
-          "awayTeamSlug": "arsenal",
-          "homeTeamSlug": "manchester-united",
-          "id": "2026-27-mw27-manchester-united-arsenal",
           "kickoffAt": "2027-02-27T15:00:00.000Z",
           "localDate": "2027-02-27",
           "localTime": "15:00",
@@ -2727,11 +2707,31 @@
           "awayTeamSlug": "liverpool",
           "homeTeamSlug": "tottenham-hotspur",
           "id": "2026-27-mw27-tottenham-hotspur-liverpool",
-          "kickoffAt": "2027-02-27T15:00:00.000Z",
+          "kickoffAt": "2027-02-27T17:30:00.000Z",
           "localDate": "2027-02-27",
-          "localTime": "15:00",
+          "localTime": "17:30",
           "matchweek": 27,
-          "timeBasis": "weekend-default"
+          "timeBasis": "explicit"
+        },
+        {
+          "awayTeamSlug": "chelsea",
+          "homeTeamSlug": "aston-villa",
+          "id": "2026-27-mw27-aston-villa-chelsea",
+          "kickoffAt": "2027-02-28T14:00:00.000Z",
+          "localDate": "2027-02-28",
+          "localTime": "14:00",
+          "matchweek": 27,
+          "timeBasis": "explicit"
+        },
+        {
+          "awayTeamSlug": "arsenal",
+          "homeTeamSlug": "manchester-united",
+          "id": "2026-27-mw27-manchester-united-arsenal",
+          "kickoffAt": "2027-02-28T16:30:00.000Z",
+          "localDate": "2027-02-28",
+          "localTime": "16:30",
+          "matchweek": 27,
+          "timeBasis": "explicit"
         }
       ],
       "matchweek": 27
@@ -3895,10 +3895,10 @@
   "schemaVersion": 1,
   "season": "2026/27",
   "source": {
-    "checkedAt": "2026-11-21",
+    "checkedAt": "2026-12-26",
     "finalMatchweekTimingUrl": "https://www.premierleague.com/en/news/4675508/premier-league-fixture-schedule-released-for-season-202627",
     "fixtureListUrl": "https://www.premierleague.com/en/news/4675097",
-    "normalizedFixtureSha256": "4fd5e4132c25349a29eda14b94123fbbd1cfe33825724d328926dc25deea1e4a",
+    "normalizedFixtureSha256": "70a51d0f11a481528b7d68dcd54aeb24f67cd0c0c58ef9fb43298692f59e6cd6",
     "subjectToChange": true
   },
   "timeZone": "Europe/London"
